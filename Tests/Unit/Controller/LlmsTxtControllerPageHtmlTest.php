@@ -41,7 +41,7 @@ final class LlmsTxtControllerPageHtmlTest extends UnitTestCase
         $result = $this->subject->runComposePageHtml('Page', 'About it', '<h2>Section</h2><p>Text</p>');
 
         static::assertSame(
-            '<h1>Page</h1><p class="page-description"> > About it</p><h2>Section</h2><p>Text</p>',
+            '<h1>Page</h1><blockquote class="page-description"><p>About it</p></blockquote><h2>Section</h2><p>Text</p>',
             $result
         );
     }
@@ -57,7 +57,7 @@ final class LlmsTxtControllerPageHtmlTest extends UnitTestCase
 
         static::assertSame(
             '<div class="frame"><header><h1 class="title">Content Title</h1>'
-            . '<p class="page-description"> > About it</p></header><p>Text</p></div>',
+            . '<blockquote class="page-description"><p>About it</p></blockquote></header><p>Text</p></div>',
             $result
         );
     }
@@ -91,7 +91,7 @@ final class LlmsTxtControllerPageHtmlTest extends UnitTestCase
     {
         $result = $this->subject->runComposePageHtml('Page', 'About it', '<H1>Content Title</H1><p>Text</p>');
 
-        static::assertSame('<H1>Content Title</H1><p class="page-description"> > About it</p><p>Text</p>', $result);
+        static::assertSame('<H1>Content Title</H1><blockquote class="page-description"><p>About it</p></blockquote><p>Text</p>', $result);
     }
 
     #[Test]
@@ -99,6 +99,6 @@ final class LlmsTxtControllerPageHtmlTest extends UnitTestCase
     {
         $result = $this->subject->runComposePageHtml('<b>Page</b>', 'A & B', '');
 
-        static::assertSame('<h1>&lt;b&gt;Page&lt;/b&gt;</h1><p class="page-description"> > A &amp; B</p>', $result);
+        static::assertSame('<h1>&lt;b&gt;Page&lt;/b&gt;</h1><blockquote class="page-description"><p>A &amp; B</p></blockquote>', $result);
     }
 }

@@ -372,7 +372,8 @@ class LlmsTxtController
     {
         $descriptionHtml = '';
         if ($description !== '') {
-            $descriptionHtml = '<p class="page-description"> > ' . htmlspecialchars($description) . '</p>';
+            // A literal ">" in the HTML would stay encoded as "&gt;" in the Markdown, see MarkdownConverterService
+            $descriptionHtml = '<blockquote class="page-description"><p>' . htmlspecialchars($description) . '</p></blockquote>';
         }
 
         $endOfMainHeading = false;
